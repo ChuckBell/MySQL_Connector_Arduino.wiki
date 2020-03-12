@@ -2,6 +2,11 @@ Welcome to the MySQL_Connector_Arduino wiki!
 
 `Under Construction`
 
+- [Quick Start](#quick-start)
+- [Examples](#examples)
+- [Limitations](#limitations)
+- [API](#api)
+- [Frequently Asked Questions (FAQ)](#frequently-asked-questions--faq-)
 
 # Quick Start
 
