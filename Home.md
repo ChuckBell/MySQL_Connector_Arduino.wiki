@@ -2,11 +2,14 @@ Welcome to the MySQL_Connector_Arduino wiki!
 
 `Under Construction`
 
-- [Quick Start](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/#quick-start)
-- [Examples](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/#examples)
-- [Limitations](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/#limitations)
-- [API](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/#api)
-- [Frequently Asked Questions (FAQ)](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home#frequently-asked-questions-faq)
+- [Quick Start](#quick-start)
+- [Examples](#examples)
+- [Limitations](#limitations)
+- [API](#api)
+- [Frequently Asked Questions (FAQ)](#frequently-asked-questions)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 # Quick Start
 
@@ -18,5 +21,5 @@ Welcome to the MySQL_Connector_Arduino wiki!
 
 # API
 
-# Frequently Asked Questions (FAQ)
+# Frequently Asked Questions
 
