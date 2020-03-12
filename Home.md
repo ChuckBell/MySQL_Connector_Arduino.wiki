@@ -2,11 +2,11 @@ Welcome to the MySQL_Connector_Arduino wiki!
 
 `Under Construction`
 
-- [Quick Start](#quick-start)
-- [Examples](#examples)
-- [Limitations](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/#Limitations)
-- [API](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/_edit#api)
-- [Frequently Asked Questions (FAQ)](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Home/_edit#frequently-asked-questions-faq)
+- [Quick Start](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#quick-start)
+- [Examples](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#examples)
+- [Limitations](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#limitations)
+- [API](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#api)
+- [Frequently Asked Questions (FAQ)](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#frequently-asked-questions-faq)
 
 # Quick Start
 
