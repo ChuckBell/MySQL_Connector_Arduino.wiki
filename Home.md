@@ -14,6 +14,7 @@ Finally, please be sure to read **all** of the Wiki before opening a new issue f
 - [Frequently Asked Questions](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#frequently-asked-questions)
 - [Change Log](https://github.com/ChuckBell/MySQL_Connector_Ardiuno/wiki#change-log)
 - [API](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#api-documentation)
+- [For More Information](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki#for-more-information)
 
 # Quick Start
 To start using Connector/Arduino (hence connector or library), you must first have the Arduino IDE installed along with the correct drivers (if required) to access your Arduino board.
@@ -22,7 +23,7 @@ To install the connector, open the Arduino IDE and select _Sketch_ | _Include Li
 
 ![Install the MySQL Connector with Library Manager](https://github.com/ChuckBell/Wiki-Images/blob/master/connector_arduino/LibraryManager.png)
 
-You also need access to a MySQL server running on your local network or accessible from your local network (watchout for firewalls!). In addition, you need to create a user account on the MySQL server for your Arduino. Since most will be using a local MySQL server, it is fine to use an account that is not tied to a specific host. Savvy MySQL users will want to improve that if you plan to use a MySQL server on the Internet.
+You also need access to a MySQL server running on your local network or accessible from your local network (watch out for firewalls!). In addition, you need to create a user account on the MySQL server for your Arduino. Since most will be using a local MySQL server, it is fine to use an account that is not tied to a specific host. Savvy MySQL users will want to improve that if you plan to use a MySQL server on the Internet.
 
 To create a user account that has access to the database(s) you want to use from your Arduino, issue the following commands. Substitute a user name and password of your choice. Also, be sure to list the databases that you want to grant access.
 
@@ -47,13 +48,13 @@ Thus, it may come as no surprise that the Connector/Arduino library has a number
 # Examples
 
 # Troubleshooting
-This section presents a short but proven practice for troubleshooting sketches that use the connector. Should you have a situation where your sketch fails or doesn’t work when modified or moved to another network, deployed, etc., following this process can help isolate the problem.
+This section presents a short but proven practice for troubleshooting sketches that use the connector. Should you have a situation where your sketch fails or doesn't work when modified or moved to another network, deployed, etc., following this process can help isolate the problem.
 1. Verify the network. Try connecting another computer in place of the Arduino to ensure you can connect to the network and the database sever. Correct any network issues before moving on.
 2. Verify your user account. With the same computer, try logging into the database using the credentials in your sketch. Correct any issues with permissions and user accounts before moving on.
 3. Check permissions. If you restart your Arduino and still cannot connect, go back and verify your permissions again.
 4. Check network hardware. Make sure there are no firewalls, port scanners, etc. that are blocking access to the database server.
 5. Isolate your code. Once all connection problems are solved, check your code. Chances are you can comment out or remove most of the code to check only the bare minimum parts. I recommend breaking the code into sections and testing each until you encounter the section with the problem.
-6. Check your hardware. When all else fails, try another Arduino. I’ve seen cases where an Arduino breaks or has a short or some other failure where it can boot and run simple sketches but anything more than that it fails.
+6. Check your hardware. When all else fails, try another Arduino. I've seen cases where an Arduino breaks or has a short or some other failure where it can boot and run simple sketches but anything more than that it fails.
 
 # Frequently Asked Questions
 The following are a list of questions that have been asked numerous times on the forums. They address a lot of common pitfalls and explain a few new techniques not discussed above. Be sure to scan this list before making new inquiries on the forums. The following are listed in no particular order.
@@ -67,10 +68,10 @@ The connector only works with Ethernet shields and modules that support the Ardu
 ### My sketch is locking up. What do I do?
 The problem can be one of several things, but the most likely cause is running out of memory or dropping the network. Check your memory usage to ensure you have enough memory. You can switch to a large Arduino if your sketch outgrows your board. For network issues, you can use the connect/close or the reboot techniques above.
 
-### I’m getting “multiple definition of `Connector::check_ok_packet()` and similar compiler errors. What’s wrong?
+### I'm getting “multiple definition of `Connector::check_ok_packet()` and similar compiler errors. What is wrong?
 If you are seeing compiler errors about duplicate functions and similar, it is because you have the connector code in more than one place. That is, you have duplicated the code in your Libraries or sketch folder. On Windows machines, this is possible if you copy the archive to a temporary folder or unzip it in multiple locations. Be sure only one copy of the `MySQL_*` files exist in the `Libraries` folder.
 
-### I’m getting `error: 'column_names' was not declared in this scope` and similar compiler errors. What’s wrong?
+### I’m getting `error: 'column_names' was not declared in this scope` and similar compiler errors. What is wrong?
 You must enable `WITH_SELECT` in `MySQL_Cursor.h` to enable the methods for processing result sets (`SELECT` queries).
 
 ### I get compiler errors when trying to do a query with variables.
@@ -192,3 +193,5 @@ And no because you cannot use the new shield (currently) with the Arduino IDE fr
 # API Documentation
 This section is for those who want to know a bit more about how the connector works and what functions are available. If you plan to modify the connector for your own use or to improve some part under the license, this section should give you a place to get started.
 
+# For More Information
+You may submit questions and problems with using the connector (but *not* generic Arduino questions) as an issue on Github, but before asking your question, *be sure you’ve read this document in its entirety* before opening a new issue. Chances are, others have seen your problem and a solution already exists. I will also accept special requests emailed to me directly at drcharlesbell@gmail.com, but I reserve the right to delay my response until time permits. Thus, do not expect an immediate answer (but sometimes I will respond within 24-72 hours).
