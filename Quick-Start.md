@@ -1,4 +1,3 @@
-# Quick Start
 To start using Connector/Arduino (hence connector or library), you must first have the Arduino IDE installed along with the correct drivers (if required) to access your Arduino board.
 
 To install the connector, open the Arduino IDE and select _Sketch_ | _Include Library_ | _Manager Libraries..._ and wait until the manger finishes loading. Then, type `MySQL` in the search box and click _Install_ to install the latest version of the connector. The following shows an example of what you should see in the Library Manager.
