@@ -1,5 +1,4 @@
-### Welcome to the MySQL_Connector_Arduino wiki!
-**`Under Construction and Subject to Change` **
+`Under Construction and Subject to Change`
 
 This wiki is the new face of the Connector/Arduino project. Here you will find (for those that abhor long technical documentation) how to get started quickly using the connector as well as several examples of using the connector with some of the more popular Arduino boards. Later, you can find more details about the connector and how it works. 
 
