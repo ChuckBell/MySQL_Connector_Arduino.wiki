@@ -1,4 +1,3 @@
-# Frequently Asked Questions
 The following are a list of questions that have been asked numerous times on the forums. They address a lot of common pitfalls and explain a few new techniques not discussed above. Be sure to scan this list before making new inquiries on the forums. The following are listed in no particular order.
 
 ### My sketch worked before I upgraded to the latest version of the connector. What can I do?
