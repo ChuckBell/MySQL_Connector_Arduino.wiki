@@ -1,5 +1,5 @@
 - [Wiki Home](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/)
-- [Quick Start](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Quick)
+- [Quick Start](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Quick-Start)
 - [Limitations](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Limitations)
 - [Examples](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples)
 - [Troubleshooting](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Troubleshooting)
