@@ -73,10 +73,10 @@ When loss occurs, it can sometimes cause errors in the connector when reading fr
 To combat this, we can use a technique whereby we connect and close on each pass through the loop. This will work, but there is a more elegant solution that allows you to reconnect whenever the connection is dropped. The following demonstrates this concept.
 
 `void loop() {  `
-  `delay(1000);`
-  `if (conn.connected()) {`
-    `// do something`
-  `} else {`
+`  delay(1000);`
+`  if (conn.connected()) {`
+`    // do something`
+`  } else {`
     `conn.close();`
     `Serial.println("Connecting...");`
     `if (conn.connect(server_addr, 3306, user, password)) {`
