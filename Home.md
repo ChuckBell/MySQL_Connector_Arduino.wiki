@@ -72,21 +72,21 @@ When loss occurs, it can sometimes cause errors in the connector when reading fr
 
 To combat this, we can use a technique whereby we connect and close on each pass through the loop. This will work, but there is a more elegant solution that allows you to reconnect whenever the connection is dropped. The following demonstrates this concept.
 
-`void loop() {  `
-`  delay(1000);`
-`  if (conn.connected()) {`
-`    // do something`
-`  } else {`
-    `conn.close();`
-    `Serial.println("Connecting...");`
-    `if (conn.connect(server_addr, 3306, user, password)) {`
-      `delay(500);`
-      `Serial.println("Successful reconnect!");`
-    `} else {`
-      `Serial.println("Cannot reconnect! Drat.");`
-    `}`
-  `}`
-`}`
+    void loop() {  
+      delay(1000);
+      if (conn.connected()) {
+        // do something
+      } else {
+        conn.close();
+        Serial.println("Connecting...");
+        if (conn.connect(server_addr, 3306, user, password)) {
+          delay(500);
+          Serial.println("Successful reconnect!");
+        } else {
+          Serial.println("Cannot reconnect! Drat.");
+        }
+      }
+    }
 
 Notice here we check the status of the connector and if it is not connected, we reconnect. This will save you from cases where the connection is dropped to network or database errors.
 
@@ -95,47 +95,47 @@ Closely related to the connect/close technique is a technique to reboot the Ardu
 
 To overcome these situations, you can program the Arduino to reboot using the following code. Note that this shows this technique used with the connect/close option as they are complimentary. After all, if you cannot connect after N tries, a reboot cannot hurt and in most cases where it is a problem with memory or the Ethernet shield or related, it works.  
 
-`void soft_reset() {`
-  `asm volatile("jmp 0");  `
-`}  `
-
-`void loop() {  `
-  `delay(1000);`
-  `if (conn.connected()) {`
-    `// do something`
-    `num_fails = 0;`
-  `} else {`
-    `conn.close();`
-    `Serial.println("Connecting...");`
-    `if (conn.connect(server_addr, 3306, user, password)) {`
-      `delay(500);`
-      `Serial.println("Successful reconnect!");`
-      `num_fails++;`
-      `if (num_fails == MAX_FAILED_CONNECTS) {`
-        `Serial.println("Ok, that's it. I'm outta here. Rebooting...");`
-        `delay(2000);`
-        `soft_reset();`
-      `}`
-    `}`
-  `}`
-`}`
+    void soft_reset() {
+      asm volatile("jmp 0");  
+    }  
+    
+    void loop() {  
+      delay(1000);
+      if (conn.connected()) {
+        // do something
+        num_fails = 0;
+      } else {
+        conn.close();
+        Serial.println("Connecting...");
+        if (conn.connect(server_addr, 3306, user, password)) {
+          delay(500);
+          Serial.println("Successful reconnect!");
+          num_fails++;
+          if (num_fails == MAX_FAILED_CONNECTS) {
+            Serial.println("Ok, that's it. I'm outta here. Rebooting...");
+            delay(2000);
+            soft_reset();
+          }
+        }
+      }
+    }
 
 Notice here we use an assembler call to jump to position 0. This effectively reboots the Arduino microcode. Cool, eh?  And you thought you’d have to slog out to the pig farm and press the wee little reboot button. 
 
 ### Use a Memory Checker
 Another useful technique is monitoring or diagnosing memory problems by calculating how much memory is remaining. We do this with the following method.
 
-`int get_free_memory()`
-`{`
-  `extern char __bss_end;`
-  `extern char *__brkval;`
-  `int free_memory;`
-  `if((int)__brkval == 0)`
-    `free_memory = ((int)&free_memory) - ((int)&__bss_end);`
-  `else`
-    `free_memory = ((int)&free_memory) - ((int)__brkval);`
-  `return free_memory;`
-`}`
+    int get_free_memory()
+    {
+      extern char __bss_end;
+      extern char *__brkval;
+      int free_memory;
+      if((int)__brkval == 0)
+        free_memory = ((int)&free_memory) - ((int)&__bss_end);
+      else
+        free_memory = ((int)&free_memory) - ((int)__brkval);
+      return free_memory;
+    }
 
 You can use this method anywhere in the code. I like to use it with a print statement to print out the value calculated as follows.
 
@@ -205,18 +205,18 @@ Yes, use one of the alternative set of parameters for the Ethernet class to setu
 ### Can I use a hostname instead of an IP address for the server?
 Yes, but it requires using the dns library as follows.
 
-`#include <Dns.h>`
-`...`
-`char hostname[] = "www.google.com”;  // change to your server’s hostname/URL`
-`...`
-`IPAddress server_ip;`
-`DNSClient dns;`
-`dns.begin(Ethernet.dnsServerIP());`
-`dns.getHostByName(hostname, server_ip);  `
-`Serial.println(server_ip)`
-`Serial.println("Connecting...");`
-`if (conn.connect(server_ip, 3306, user, password)) {`
-`...`
+    #include <Dns.h>
+    ...
+    char hostname[] = "www.google.com”;  // change to your server’s hostname/URL
+    ...
+    IPAddress server_ip;
+    DNSClient dns;
+    dns.begin(Ethernet.dnsServerIP());
+    dns.getHostByName(hostname, server_ip);  
+    Serial.println(server_ip)
+    Serial.println("Connecting...");
+    if (conn.connect(server_ip, 3306, user, password)) {
+    ...
 
 ### Can I use more than one query?
 Yes, just make sure you have enough memory for the strings.
@@ -272,11 +272,11 @@ Use a timestamp column in your table. This will be updated with the current time
 ### How do I use `PROGMEM` for storing strings?
 Include the program memory space header then declare your string with the keyword as shown. Remember to use the optional second parameter in the query method when passing in these strings for queries. 
 
-`#include <avr/pgmspace.h>`
-`...`
-`const PROGMEM char query[] = "SELECT name, population FROM world.city";`
-`...`
-`conn.execute(query, true);`
+    #include <avr/pgmspace.h>
+    ...
+    const PROGMEM char query[] = "SELECT name, population FROM world.city";
+    ...
+    conn.execute(query, true);
 
 ### Can I use the new WiFi Shield 101?
 Yes. There is an example on how to use the new WiFi Shield 101. See the File|Examples|MySQL Connector Arduino menu.
