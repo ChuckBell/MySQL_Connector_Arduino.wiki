@@ -1,5 +1,3 @@
-
-# Tips and Tricks
 This section contains a list of suggestions for making better sketches with the connector. In some cases this is advice and in other cases it is suggested code or techniques. If your sketch will include more complex queries than those shown above, you should read this section for incorporation into your own sketches.
 
 ### Use the Examples!
