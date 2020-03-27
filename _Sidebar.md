@@ -5,5 +5,5 @@
 - [Troubleshooting](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Troubleshooting)
 - [Tips and Tricks](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Tips-And-Tricks)
 - [Frequently Asked Questions](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Frequently-Asked-Questions)
-- [Change Log](https://github.com/ChuckBell/MySQL_Connector_Ardiuno/wiki/Change-Log)
+- [Change Log](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Change-Log)
 - [API](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/API-Documentation)
