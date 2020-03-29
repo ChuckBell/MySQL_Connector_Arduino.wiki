@@ -9,7 +9,7 @@ Once you've read through the following sections, you should have a better idea w
 ### Arduino Compatibility
 The first and most common hardware (and software) issue concerns Arduino compatibility. For the most part, any board that is offered by Arduino.cc or is built to 100% compatibility with said boards, should work well with the connector (assuming there is enough memory - see limitations).
 
-However, the water is less clear if you are using hardware that is "Arduino friendly" or is touted as being usable by the Arduino IDE. For example, there are hardware boards out there that require their own hardware libraries (even some Arduino.cc boards do this), but often times these hardware libraries contain slightly different versions of the undelying supporting libraries that may or may not work correctly.
+However, the water is less clear if you are using hardware that is "Arduino friendly" or is touted as being usable by the Arduino IDE. For example, there are hardware boards out there that require their own hardware libraries (even some Arduino.cc boards do this), but often times these hardware libraries contain slightly different versions of the underlying supporting libraries that may or may not work correctly.
 
 A case in point are the plethora of ESP-derivative modules that, primarily because they are inexpensive, are used by many people. Most of these boards are great and will provide you with an excellent Arduino experience, but some simply aren't compatible enough or have enough memory or processing power to work with a library like the MySQL Connector/Arduino. If you plan to use such a board, make certain you test it with example sketches and particularly with generic networking sketches before attempting to use it with the connector.
 
@@ -53,4 +53,29 @@ This was discussed in the limitations section, but it is important to include as
 In addition, if you are using MySQL 8.0, be sure to use the `mysql_native_password` authentication plugin for all of the user accounts you create. The connector does not conform to the newer SHA1-based authentication plugins. 
 
 ### Setting Expectations
+Finally, a word about expectations. The connector is a bare bones MySQL client. It is not a full featured, do everything MySQL client. It was written to give basic query capability to Arduino projects. As such, you must set your expectations accordingly.
 
+For example, you cannot expect to write a sketch that saves a thousand samples per second, a sketch that queries a table, retrieves all of the rows, and performs calculations on the data. It just isn't meant for that and your Arduino isn't likely to have the capability for such.
+
+Thus, you should consider using the connector for collecting data and possibly querying a few rows at a time if needed for reference. Here is a list of some of the things you should be able to achieve, which should give you an idea of what is possible.
+* Save data to a table once every N seconds
+* Update a row in a table with data read from sensors or other sources
+* Lookup a specific row in a reference table to make a foreign key link
+* Return a few rows of data for a web-page lookup
+
+While that list is by no means exhaustive, the following is a list of things that are impractical at best and not possible for most Arduino projects.
+* Saving multiple sensor values multiple times per second (too fast for the hardware)
+* Performing administrative SQL commands
+* Returning more than a few rows saving the data in memory
+* Reading a large file of data and forming batch inserts/updates
+* Using blob or large text columns (such as storing images in a table)
+* Returning "wide" rows that contain more data than the Arduino has memory to store
+* Intensive manipulation of the data prior to storing it
+
+If you find yourself wanting to do some of these things, there are some things you can do that may make it possible to perform some of these actions. The following tips should help you set your expectations if you must perform some of these more intensive operations.
+* Reduce the "width" of data retrieved - return only those columns you need and nothing more.
+* Reduce the number of rows retrieved - issue multiple queries if you need to retrieve more than a few rows at a time.
+* Store the data in a raw form and use triggers or functions on the MySQL server to massage data (hint: use a TIMESTAMP column to save datetime)
+* Avoid any and all DDL and administrative commands - use MySQL Shell on your PC to do those operations
+
+Now that you know more about what is and isn't possible with the connector, you can use this as a guide when building your Arduino projects. With a little care and planning, you can make very sophisticated data collection solutions and store your data in MySQL. Finally, the best advice is to start small, add one feature at a time, and stay within what is practical for the Arduino platform. Do that, and all of your Arduino projects will be enjoyable and successful. 
