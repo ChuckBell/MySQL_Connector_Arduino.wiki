@@ -9,4 +9,8 @@ For those of you new to this project, it is strongly recommended that you attemp
 Finally, please be sure to read **all** of the Wiki before opening a new issue for the connector. While the project page is monitored, it is not monitored daily so issues can go some time before being addressed. Plus, at this point, most of the common problems have already been solved. With that, enjoy!
 
 ### For More Information
-You may submit questions and problems with using the connector (but *not* generic Arduino questions) as an issue on Github, but before asking your question, **be sure you’ve read this wiki in its entirety** before opening a new issue. Chances are, others have seen your problem and a solution already exists. I will also accept special requests emailed to me directly at drcharlesbell@gmail.com, but I reserve the right to delay my response until time permits. Thus, do not expect an immediate answer (but sometimes I will respond within 24-72 hours).
+You may submit questions and problems with using the connector (but *not* generic Arduino questions) as an issue on Github, but before asking your question, **be sure you’ve read this wiki in its entirety** before opening a new issue. Chances are, others have seen your problem and a solution already exists. 
+
+For those that want a printed manual with more examples and projects, check out my book, "Beginning Sensor Networks, Second Edition" from Apress (`www.apress.com`).
+
+I will also accept special requests emailed to me directly at drcharlesbell@gmail.com, but I reserve the right to delay my response until time permits. Thus, do not expect an immediate answer (but sometimes I will respond within 24-72 hours).
