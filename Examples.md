@@ -8,6 +8,40 @@ The following are some of the more popular example sketches available with the c
 You can find these examples sketches under the _File_ | _Examples_ | _MySQL Connector Arduino_ menu.
 
 ### Hello, MySQL! (`connect.ino`)
+The simplest and thus the first example sketch you should attempt is the `connect.ino` sketch also referred to as the "Hello, MySQL!" sketch. This sketch shows you how to connect to a MySQL server. That's all it does - just a basic connect. If you can get this sketch to work, you've solved many of the common problems using the connector.
+
+#### Code
+    #include <Ethernet.h>
+    #include <MySQL_Connection.h>
+    
+    byte mac_addr[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
+    
+    IPAddress server_addr(10,0,1,35);  // IP of the MySQL *server* here
+    char user[] = "root";              // MySQL user login username
+    char password[] = "secret";        // MySQL user login password
+    
+    EthernetClient client;
+    MySQL_Connection conn((Client *)&client);
+    
+    void setup() {
+      Serial.begin(115200);
+      while (!Serial); // wait for serial port to connect
+      Ethernet.begin(mac_addr);
+      Serial.println("Connecting...");
+      if (conn.connect(server_addr, 3306, user, password)) {
+        delay(1000);
+        // You would add your code here to run a query once on startup.
+      }
+      else
+        Serial.println("Connection failed.");
+      conn.close();
+    }
+    
+    void loop() {
+    }
+
+#### Discussion
+Notice 
 
 ### Connect by Hostname (`connect_by_hostname.ino`)
 
