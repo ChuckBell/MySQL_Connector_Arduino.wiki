@@ -7,6 +7,14 @@ The following are some of the more popular example sketches available with the c
 
 You can find these examples sketches under the _File_ | _Examples_ | _MySQL Connector Arduino_ menu. The first example contains the most general information about using the connector. Later examples omit repeating the discussion for brevity. So, read through the first one thoroughly before jumping to the others.
 
+- [Hello, MySQL!](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#hello-mysql-connectino)
+- [Connect By Hostname](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#connect-by-hostname-connect_by_hostnameino)
+- [Basic Insert](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#basic-insert-basic_insertino)
+- [Complex Insert](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#complex-insert-complex_insertino)
+- [Basic Select](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#basic-select-basic_selectino)
+- [Complex Select](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#complex-select-complex_selectino)
+- [Connect with WiFi](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#connect-with-wifi-connect_wifiino)
+
 ### Hello, MySQL! (`connect.ino`)
 The simplest and thus the first example sketch you should attempt is the `connect.ino` sketch also referred to as the "Hello, MySQL!" sketch. This sketch shows you how to connect to a MySQL server. That's all it does - just a basic connect. If you can get this sketch to work, you've solved many of the common problems using the connector.
 
