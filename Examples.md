@@ -1,4 +1,4 @@
-This page presents documentation on how to start using the connector in your sketches. You will see helpful, brief introductions to the more commonly used example sketches as well as how to implement common solutions.
+This page presents documentation on how to start using the connector in your sketches. You will see helpful, brief introductions to the more commonly used example sketches as well as how to implement common solutions. Be sure to skim through this page for answers to most of your getting started questions.
 
 ## Example Sketches
 The following are some of the more popular example sketches available with the connector. The following shows the complete list of example sketches. Be sure to start with one of these as you start using the connector. It is recommended you start with the first one named `connect.ino`. 
@@ -50,6 +50,7 @@ The next section of the code defines the following items.
 * Password: this is the password for the user you are connecting to MySQL with.
 
 **NOTE: Be sure to check that you are using the right values for user and password!**
+
 Next, we see instantiations for a variable named `client` of the `EthernetClient` class followed by and instantiation of a variable named `conn` of the `MySQL_Connection` class, which uses the `client` variable in its constructor. We use the `conn` variable to initiate the connection to MySQL.
 
 After that, we see in the `setup()` method we start the Ethernet class (included from above) by calling the `Ethernet.begin()` method passing in the MAC address defined previously. This sets up the Ethernet networking capability and is required.
@@ -61,10 +62,56 @@ Notice this call is inside a conditional that, if successful, issues a 1 second 
 Once again, this is the most basic of sketches and demonstrates the basic layout of any Ethernet-based sketch. We will see the changes for a WiFi connection a bit later.
 
 ### Connect by Hostname (`connect_by_hostname.ino`)
+This example demonstrates how to connect to a MySQL server by hostname instead of an IP address. Note that this sketch may not work for all shields or modules or even all Arduino hardware. This is because the sketch relies on a method available in the core networking library to lookup the hostname. If your hardware libraries do not include this method or you have no access to a DNS server on your network, you may not be able to use this solution without modifying it to use an alternative lookup mechanism.
 
 #### Code
+    #include <Ethernet.h>
+    #include <MySQL_Connection.h>
+    #include <Dns.h>
+    
+    byte mac_addr[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
+    
+    char hostname[] = "www.google.com"; // change to your server's hostname/URL
+    char user[] = "root";               // MySQL user login username
+    char password[] = "secret";         // MySQL user login password
+    
+    IPAddress server_ip;
+    EthernetClient client;
+    MySQL_Connection conn((Client *)&client);
+    DNSClient dns_client;   // DNS instance
+    
+    void setup() {
+      Serial.begin(115200);
+      while (!Serial); // wait for serial port to connect
+      Ethernet.begin(mac_addr);
+      // Begin DNS lookup
+      dns_client.begin(Ethernet.dnsServerIP());
+      dns_client.getHostByName(hostname, server_ip);
+      Serial.println(server_ip);
+      // End DNS lookup
+      Serial.println("Connecting...");
+      if (conn.connect(server_ip, 3306, user, password)) {
+        delay(1000);
+        // You would add your code here to run a query once on startup.
+      }
+      else
+        Serial.println("Connection failed.");
+      conn.close();
+    }
+    
+    void loop() {
+    }
 
 #### Discussion
+Notice beyond the core code for using the connector, we see several new additions.
+
+First, we include the DNS library. Again, this is needed to lookup the IP address by hostname. Then, we define a variable to store the server IP address and a variable named `dns_client` of the `DNSClient` class. We use this to do the IP lookup.
+
+Next, we add code to use the DNS library to lookup the IP address. The methods include calling the `dns_client.begin()` method passing in the `Ethernet.dnsServer()` method, which returns the IP address of the DNS server. If you cannot connect to a DNS server or your network does not define that parameter, this call may fail and if so, you will not be able to lookup the IP address of the MySQL server by hostname.
+
+Next, we call the `dns_client.getHostByName()` method passing in the hostname and a variable to store the IP address of the server. Note that if your networking library does not support this method, you will get a compilation error. If the call fails (cannot find the hostname), you could get a value of 0.0.0.0 returned.
+
+Now that we have the IP address of the MySQL server, we can use that variable in our `conn.connect()` call. 
 
 ### Basic Insert (`basic_insert.ino`)
 
@@ -101,6 +148,7 @@ The following are code fragments and suggestions for solving some of the more co
 
 ### Enabling DEBUG Mode
 
+### Specify Default Database
 
 ### Replacing Values in SQL Commands for Variables
 
