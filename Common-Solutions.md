@@ -63,6 +63,7 @@ If you want to save several values at the same time but each in its own row, you
 `INSERT INTO tbl_name (a,b,c) VALUES(1,2,3), (4,5,6), (7,8,9);`
 
 ### Recording Datetime for a Row
+Use a timestamp column in your table. This will be updated with the current time and date when the row is inserted.
 
 ### Using a Lookup Table / Retrieving a Field Value in a Variable
 This concept is demonstrated in the example sketches. This is a case where you need to lookup a row in a table for one or more values. Since the memory of the Arduino is limited, you should use SQL statements that return as few rows as possible (best to get one row) and as few columns as necessary. For example, retrieving the entire row of a 20 column table with many character fields (such as name and address) to get a single value is wasteful. You should construct the query to return the one column needed. Always think smaller is better on returning rows. The following code fragment shows a simple example where we look up the id for a city from the world sample database.
@@ -86,6 +87,13 @@ This concept is demonstrated in the example sketches. This is a case where you n
     delete cur_mem;
 
 ### Using PROGMEM for Query Strings (SQL)
+To use PROGMEM to save space for data, include the program memory space header then declare your string with the keyword as shown. Remember to use the optional second parameter in the `execute()` method when passing in these strings for queries. 
+
+    #include <avr/pgmspace.h>
+    ...
+    const PROGMEM char query[] = "SELECT name, population FROM world.city";
+    ...
+    conn.execute(query, true);
 
 ### Preventing Dropped Connections
 Most sketches are written to connect once at startup. However, for complex solutions that collect or interact with the database, the connection is critical for longer running projects. It is often the case that networks can become unreliable. Indeed, there is nothing in the specification of the networking protocols or equipment to suggest it is always lossless. In fact, the network is design to be “mostly” reliable with some acceptable loss.
