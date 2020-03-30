@@ -7,6 +7,8 @@ The following are some of the more popular example sketches available with the c
 
 You can find these examples sketches under the _File_ | _Examples_ | _MySQL Connector Arduino_ menu. The first example contains the most general information about using the connector. Later examples omit repeating the discussion for brevity. So, read through the first one thoroughly before jumping to the others.
 
+The following are links to the example sketches explained here. As you will see, they are listed in increasing complex order. 
+
 - [Hello, MySQL!](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#hello-mysql-connectino)
 - [Connect By Hostname](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#connect-by-hostname-connect_by_hostnameino)
 - [Basic Insert](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples#basic-insert-basic_insertino)
@@ -17,6 +19,11 @@ You can find these examples sketches under the _File_ | _Examples_ | _MySQL Conn
 
 ### Hello, MySQL! (`connect.ino`)
 The simplest and thus the first example sketch you should attempt is the `connect.ino` sketch also referred to as the "Hello, MySQL!" sketch. This sketch shows you how to connect to a MySQL server. That's all it does - just a basic connect. If you can get this sketch to work, you've solved many of the common problems using the connector.
+
+#### Setup
+Create a new user that has permission to login. For example, you can execute the following statements to create the user shown in the sketch. Note that the following is an extreme and possibly poor security for MySQL servers. Use at your own risk or modify as needed.
+    CREATE USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'secret';
+    GRANT ALL ON *.* TO 'root'@'%';
 
 #### Code
     #include <Ethernet.h>
@@ -122,12 +129,68 @@ Next, we call the `dns_client.getHostByName()` method passing in the hostname an
 Now that we have the IP address of the MySQL server, we can use that variable in our `conn.connect()` call. 
 
 ### Basic Insert (`basic_insert.ino`)
+This example demonstrates how to do the most basic of data insert into a MySQL table. This is an extension of the "Hello, MySQL!" example above. It inserts a single row into a MySQL table every 2 seconds. While it may not be practical, it shows how you can structure a sketch to collect data.
+
+#### Setup
+To run the script, you will need to create a database named `test_arduino` and a table in that database named `hello_arduino` as follows. As you will see, the table has a timestamp column that stores the datetime when the row was inserted.
+    CREATE DATABASE test_arduino;
+    CREATE TABLE test_arduino.hello_arduino (
+      num integer primary key auto_increment,
+      message char(40),
+      recorded timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
 
 #### Code
+    #include <Ethernet.h>
+    #include <MySQL_Connection.h>
+    #include <MySQL_Cursor.h>
+    
+    byte mac_addr[] = { 0xDE, 0xAD, 0xBE, 0xEF, 0xFE, 0xED };
+    
+    IPAddress server_addr(10,0,1,35);  // IP of the MySQL *server* here
+    char user[] = "root";              // MySQL user login username
+    char password[] = "secret";        // MySQL user login password
+    
+    // Sample query
+    char INSERT_SQL[] = "INSERT INTO test_arduino.hello_arduino (message) VALUES ('Hello, Arduino!')";
+    
+    EthernetClient client;
+    MySQL_Connection conn((Client *)&client);
+    
+    void setup() {
+      Serial.begin(115200);
+      while (!Serial); // wait for serial port to connect
+      Ethernet.begin(mac_addr);
+      Serial.println("Connecting...");
+      if (conn.connect(server_addr, 3306, user, password)) {
+        delay(1000);
+      }
+      else
+        Serial.println("Connection failed.");
+    }
+    
+    void loop() {
+      delay(2000);
+    
+      Serial.println("Recording data.");
+    
+      // Initiate the query class instance
+      MySQL_Cursor *cur_mem = new MySQL_Cursor(&conn);
+      // Execute the query
+      cur_mem->execute(INSERT_SQL);
+      // Note: since there are no results, we do not need to read any data
+      // Deleting the cursor also frees up memory used
+      delete cur_mem;
+    }
 
 #### Discussion
+Notice here we include one new header file; the `MySQL_Cursor.h` file. This will permit us to create a variable of the `MySQL_Cursor` class and use it to execute queries. We also create a string to contain the `INSERT` statement. For this example, the string is static. The next example shows how to make it dynamic to add values from variables. 
+
+The query portion of the example appears in the `loop()` method. Here, we create a new variable named `cur_mem` of type `MySQL_Cursor` where we pass in the variable for the connector class. Next, we call `cur_mem->execute()` passing in the query string. Since there are no results returned, we can then destroy the cursor variable.
 
 ### Complex Insert (`complex_insert.ino`)
+
+#### Setup
 
 #### Code
 
@@ -151,31 +214,5 @@ Now that we have the IP address of the MySQL server, we can use that variable in
 
 #### Discussion
 
-## Common Solutions
-The following are code fragments and suggestions for solving some of the more common problems working with MySQL, data, and the connector.
-
-### Enabling DEBUG Mode
-
-### Specify Default Database
-
-### Replacing Values in SQL Commands for Variables
-
-### Storing Floating Point Values
-
-### Inserting Multiple Rows in a Single Query
-
-### Recording Datetime for a Row
-
-### Using a Lookup Table
-
-### Retrieving a Field Value in a Variable
-
-### Preventing Dropped Connections
-
-### Using PROGMEM for Query Strings (SQL)
-
-### Connect/Reconnect
-
-### Reboot
 
 
