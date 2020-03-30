@@ -525,7 +525,7 @@ The code for this example is similar to the connect example, but much more compl
 
 To begin, we declare variables for the SSID and password. Yes, the password ends up being in plain text in your code. We also use the WiFi equivalent of the Ethernet classes to define the client and pass that to the the connector.
 
-Once that is done, we then add code to the `setup()` method to first start the WiFi client with the `WiFi.begin()` method where we pass in the SSID and password saving the result to a variable. We check the variable to see if it succeeded. If it did not (the result is ``), we send an error to the Serial Monitor and then hang intentionally with an endless `while(true)` loop. If the connection successfully connects, we display the IP address of the connection to the Serial Monitor.
+Once that is done, we then add code to the `setup()` method to first start the WiFi client with the `WiFi.begin()` method where we pass in the SSID and password saving the result to a variable. We check the variable to see if it succeeded. If it did not (the result is `WL_CONNECTED`), we send an error to the Serial Monitor and then hang intentionally with an endless `while(true)` loop. If the connection successfully connects, we display the IP address of the connection to the Serial Monitor.
 
 **Note: there are many WiFi shields and monitors that you can use. Most use this basic path for setup and connecting, but there are a few that have their own steps. Be sure to check the documentation for the library that comes with your shield or module for more details.**
 
