@@ -1,7 +1,5 @@
 ### Welcome to the MySQL_Connector_Arduino wiki!
 
-`Under Construction and Subject to Change`
-
 This wiki is the new face of the Connector/Arduino project. Here you will find (for those that abhor long technical documentation) a [quick start](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Quick-Start) page showing you how to get started quickly using the connector as well as several examples of using the connector with some of the more popular Arduino boards. Later, you can find more details about the connector and how it works. 
 
 For those of you new to this project, it is strongly recommended that you attempt the [example sketches](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Examples) **before** attempting your complete project sketch. In fact, if you have problems, taking time to read through the [troubleshooting](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Troubleshooting), [tips and tricks](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Tips-And-Tricks), and [FAQ](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Frequently-Asked-Questions) sections should provide you with answers to the most common problems. You can also visit the [common solutions](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Common-Solutions) to learn how to solve common tasks for working with MySQL and the connector. Pay particular attention to the [limitations](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Limitations) section.
