@@ -11,6 +11,6 @@ Finally, please be sure to read **all** of the Wiki before opening a new issue f
 ### For More Information
 You may submit questions and problems with using the connector (but *not* generic Arduino questions) as an issue on Github, but before asking your question, **be sure you’ve read this wiki in its entirety** before opening a new issue. Chances are, others have seen your problem and a solution already exists. 
 
-For those that want a printed manual with more examples and projects, check out my book, "Beginning Sensor Networks, Second Edition" from Apress (`www.apress.com`).
+For those that want a printed manual with more examples and projects, check out my book, "Beginning Sensor Networks, Second Edition" from [Apress](https://www.apress.com/us/book/9781484257951).
 
 I will also accept special requests emailed to me directly at drcharlesbell@gmail.com, but I reserve the right to delay my response until time permits. Thus, do not expect an immediate answer (but sometimes I will respond within 24-72 hours).
