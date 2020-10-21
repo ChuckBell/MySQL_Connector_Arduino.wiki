@@ -80,6 +80,6 @@ If you find yourself wanting to do some of these things, there are some things y
 
 Now that you know more about what is and isn't possible with the connector, you can use this as a guide when building your Arduino projects. With a little care and planning, you can make very sophisticated data collection solutions and store your data in MySQL. Finally, the best advice is to start small, add one feature at a time, and stay within what is practical for the Arduino platform. Do that, and all of your Arduino projects will be enjoyable and successful. 
 
-### Hardware Libraries
+### Changes to Hardware Libraries
 
 It is possible the hardware (board) libraries for various Arduino boards and clones can change over time. In some cases, this can lead to minor compilation errors. If you encounter compilation errors in the connector code, make sure you have the latest code from Github and check the [FAQ](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Frequently-Asked-Questions) for more details on solutions for specific issues.
