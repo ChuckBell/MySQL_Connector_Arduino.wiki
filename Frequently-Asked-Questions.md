@@ -132,3 +132,13 @@ And no because you cannot use the new shield (currently) with the Arduino IDE fr
 `#include <SPI.h>          // <---- Add this include`
 `#include <Ethernet2.h>    // <---- Change to use the new library :)`
 
+### I get an error that #include "Print.h" doesn't include the write method.
+
+If you've updated your board libraries to Arduino 1.8.6 or later, you may receive a compilation error reporting an issue with the #include "Print.h" in MySQL_Encrypt_Sha1.h/.cpp as follows.
+
+`.../Arduino/libraries/MySQL_Connector_Arduino/src/MySQL_Encrypt_Sha1.h:37:11: error: 'Print' has not been declared
+`     using Print::write;
+     
+You can resolve the issue by changing the include to the following in MySQL_Encrypt_Sha1.h. This is due to slight reordering of the classes and methods in the Arduino SDK.
+
+`#include <Arduino.h>
