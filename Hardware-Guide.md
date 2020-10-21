@@ -82,4 +82,4 @@ Now that you know more about what is and isn't possible with the connector, you 
 
 ### Hardware Libraries
 
-It is possible the hardware (board) libraries for various Arduino boards and clones can change over time. In some cases, this can lead to minor compilation errors. If you encounter compilation errors in the connector code, make sure you have the latest code from Github and check the FAQ for more details on solutions for specific issues.
+It is possible the hardware (board) libraries for various Arduino boards and clones can change over time. In some cases, this can lead to minor compilation errors. If you encounter compilation errors in the connector code, make sure you have the latest code from Github and check the [FAQ](https://github.com/ChuckBell/MySQL_Connector_Arduino/wiki/Frequently-Asked-Questions) for more details on solutions for specific issues.
